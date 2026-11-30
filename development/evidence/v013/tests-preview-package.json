@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "6ff3023c11eb53f071d9973cc5b3b416d064e833a8da2cf5d02e16fb8360796c",
+  "state": {
+    "viewport": [
+      402,
+      874
+    ],
+    "metres": 6.1621232031263045,
+    "coins": 1,
+    "mode": "run",
+    "gl": 0
+  },
+  "videos": [
+    {
+      "source": "course-et-gestes.mp4",
+      "width": 816,
+      "height": 780,
+      "duration": 6.3
+    },
+    {
+      "source": "poursuite-et-ravin.mp4",
+      "width": 816,
+      "height": 780,
+      "duration": 4.2
+    }
+  ]
+}

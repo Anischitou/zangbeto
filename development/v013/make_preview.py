@@ -21,11 +21,9 @@ def pack(directory, comparisons=None):
     shutil.copy2(manifest, shared / 'assets/scene.json')
     for name in json.loads(manifest.read_text()):
         shutil.copy2(manifest.parent / (name + '.webp'), shared / 'assets')
+    entry = (directory / 'v013/index.html').read_text(encoding='utf-8')
     (directory / 'index.html').write_text(
-        '<!doctype html>\n<html lang="fr"><meta charset="utf-8">\n'
-        '<title>BENIN RUN V0.13</title>\n'
-        '<meta http-equiv="refresh" content="0; url=./v013/index.html">\n'
-        '<a href="./v013/index.html">Jouer à BENIN RUN V0.13</a></html>\n'
+        entry.replace('<head>', '<head>\n    <base href="./v013/" />', 1), encoding='utf-8'
     )
     if comparisons:
         gallery = directory / 'comparatifs'
@@ -46,7 +44,7 @@ def pack(directory, comparisons=None):
             'color:#fff1d3;font:16px system-ui,sans-serif}a{color:#ffe0a3}h1{font-size:1.65rem}'
             'h2{font-size:1.15rem}video{display:block;width:100%;border-radius:5px}'
             'section{margin:26px 0}</style>\n'
-            '<main><a href="../v013/">Jouer à la V0.13</a><h1>BENIN RUN · V0.12 et V0.13</h1>'
+            '<main><a href="../">Jouer à la V0.13</a><h1>BENIN RUN · V0.12 et V0.13</h1>'
             '<p>Captures en navigateur mobile aux mêmes repères de jeu. Chaque image représente 100 ms de jeu.</p>'
             + ''.join(sections) + '</main></html>\n', encoding='utf-8'
         )
