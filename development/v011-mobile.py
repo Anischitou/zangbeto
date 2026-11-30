@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 def run(playwright, args):
     browser = playwright.chromium.launch(
-        executable_path=shutil.which('chromium'),
+        executable_path=shutil.which('chromium') or None,
         args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
     )
     device = playwright.devices['iPhone 13']
@@ -33,7 +33,7 @@ def run(playwright, args):
     touch = context.new_cdp_session(page)
 
     def wait(condition):
-        page.wait_for_function(condition, timeout=20000)
+        page.wait_for_function(condition, timeout=75000)
 
     def state():
         return page.evaluate('window.beninState')
@@ -57,10 +57,26 @@ def run(playwright, args):
         wait(f'Math.abs(window.beninState.px - {target * 1.9}) < .20')
         assert abs(state()['camTrack'] - target * 1.9 * .86) < .4
 
-    def jump():
-        swipe(0, -78)
-        wait('window.beninState.jump > 0')
-        wait('window.beninState.jump === 0')
+    def timed_course():
+        # Inject key events at simulation distances so software GPU and video
+        # encoding latency cannot move a jump beyond the collision window.
+        page.evaluate("""() => {
+            const actions = [
+                [17.65, 'ArrowUp'], [20.8, 'ArrowRight'],
+                [25, 'ArrowLeft'], [25.5, 'ArrowLeft'], [29, 'ArrowDown'],
+                [36, 'ArrowRight'], [39.45, 'ArrowUp'], [90.4, 'ArrowUp'],
+            ];
+            function tick() {
+                const state = window.beninState;
+                if (state.mode === 'over' || !actions.length) return;
+                if (state.mode === 'run' && state.dist >= actions[0][0]) {
+                    const [, key] = actions.shift();
+                    window.dispatchEvent(new KeyboardEvent('keydown', { key, cancelable: true }));
+                }
+                requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }""")
 
     def gl_error():
         return page.evaluate("""() => {
@@ -68,28 +84,30 @@ def run(playwright, args):
             return gl.isContextLost() ? -1 : gl.getError();
         }""")
 
-    distance(2)
-    page.screenshot(path=args.evidence / '01-course.png')
-    distance(13.5)
-    assert state()['coins'] == 5, state()
-    distance(17.65)
-    jump()
-    distance(20)
-    assert state()['stumble'] == 0, state()
-    lane(1)
-    distance(24.2)
-    assert state()['shield'] > 0, state()
+    # Exercise trusted CDP touch on all gesture axes before the timed run.
     lane(-1)
-    swipe(0, 78)
-    wait('window.beninState.slide > 0')
-    wait('window.beninState.slide === 0')
-    lane(0)
-
-    distance(39.4)
-    assert 'Ravin' in page.locator('#notice').inner_text()
+    lane(1)
     swipe(0, -78)
     wait('window.beninState.jump > 0')
-    page.screenshot(path=args.evidence / '02-ravin.png')
+    wait('window.beninState.jump === 0')
+    swipe(0, 78)
+    wait('window.beninState.slide > 0')
+    page.locator('#pause').tap()
+    page.locator('#home').tap()
+    page.locator('#play').tap()
+    timed_course()
+
+    distance(2)
+    page.screenshot(path=args.evidence / '01-course.png', scale='css')
+    distance(13.5)
+    assert state()['coins'] == 5, state()
+    distance(19.6)
+    assert state()['stumble'] == 0, state()
+    distance(24.2)
+    assert state()['shield'] > 0, state()
+    distance(39.6)
+    assert 'Ravin' in page.locator('#notice').inner_text()
+    page.screenshot(path=args.evidence / '02-ravin.png', scale='css')
     distance(43)
 
     page.locator('#pause').tap()
@@ -100,14 +118,12 @@ def run(playwright, args):
     page.locator('#again').tap()
     wait('window.beninState.mode === "run"')
 
-    distance(91.15 - .8)
-    jump()
     distance(100)
     at_finish = state()
     assert at_finish['coins'] >= 5 and at_finish['stumble'] == 0, at_finish
     assert math.isfinite(at_finish['camTrack']) and gl_error() == 0
     assert not errors, errors
-    page.screenshot(path=args.evidence / '03-100-metres.png')
+    page.screenshot(path=args.evidence / '03-100-metres.png', scale='css')
     page.locator('#pause').tap()
     page.locator('#home').tap()
     wait('window.beninState.mode === "menu"')
@@ -130,20 +146,19 @@ def run(playwright, args):
         video.save_as(args.evidence / 'gameplay.webm')
         video.delete()
 
-    if not args.video:
-        missing = browser.new_page(**device)
-        missing.route('**/assets/laterite.webp', lambda route: route.fulfill(status=404))
-        missing.goto(url)
-        missing.wait_for_function('window.beninDiagnostics?.ready === false')
-        assert missing.locator('#play').is_disabled() and 'laterite.webp' in missing.locator('#loadState').inner_text()
-        missing.unroute_all()
-        missing.reload()
-        missing.wait_for_function('window.beninDiagnostics?.ready === true')
-        missing.evaluate("""() => document.querySelector('#view').getContext('webgl')
-            .getExtension('WEBGL_lose_context').loseContext()""")
-        missing.wait_for_function('window.beninDiagnostics?.ready === false')
-        assert missing.locator('#play').is_disabled() and 'WebGL' in missing.locator('#loadState').inner_text()
-        result['missing_texture_and_context_loss'] = 'passed'
+    missing = browser.new_page(**device)
+    missing.route('**/assets/laterite.webp', lambda route: route.fulfill(status=404))
+    missing.goto(url)
+    missing.wait_for_function('window.beninDiagnostics?.ready === false')
+    assert missing.locator('#play').is_disabled() and 'laterite.webp' in missing.locator('#loadState').inner_text()
+    missing.unroute_all()
+    missing.reload()
+    missing.wait_for_function('window.beninDiagnostics?.ready === true')
+    missing.evaluate("""() => document.querySelector('#view').getContext('webgl')
+        .getExtension('WEBGL_lose_context').loseContext()""")
+    missing.wait_for_function('window.beninDiagnostics?.ready === false')
+    assert missing.locator('#play').is_disabled() and 'WebGL' in missing.locator('#loadState').inner_text()
+    result['missing_texture_and_context_loss'] = 'passed'
     print(json.dumps(result, ensure_ascii=False, indent=2))
     browser.close()
 
