@@ -25,7 +25,7 @@ def run(playwright, args):
     page.on('requestfailed', lambda request: errors.append(request.url + ' ' + str(request.failure)))
     page.on('response', lambda response: errors.append(f'{response.status} {response.url}')
             if response.status >= 400 else None)
-    url = args.url.rstrip('/') + '/v011/'
+    url = f"{args.url.rstrip('/')}/{args.version}/"
     page.goto(url)
     page.wait_for_function('window.beninDiagnostics?.ready === true')
     assert page.locator('#play').is_enabled()
@@ -80,7 +80,8 @@ def run(playwright, args):
 
     def gl_error():
         return page.evaluate("""() => {
-            const gl = document.querySelector('#view').getContext('webgl');
+            const canvas = document.querySelector('#view');
+            const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
             return gl.isContextLost() ? -1 : gl.getError();
         }""")
 
@@ -89,15 +90,22 @@ def run(playwright, args):
     lane(1)
     swipe(0, -78)
     wait('window.beninState.jump > 0')
+    if args.version == 'v012':
+        wait("window.beninState.animation?.clip === 'saut' && window.beninState.animation.blend > .4")
     wait('window.beninState.jump === 0')
     swipe(0, 78)
     wait('window.beninState.slide > 0')
+    if args.version == 'v012':
+        wait("window.beninState.animation?.clip === 'glissade' && window.beninState.animation.blend > .4")
     page.locator('#pause').tap()
     page.locator('#home').tap()
     page.locator('#play').tap()
     timed_course()
 
     distance(2)
+    if args.version == 'v012':
+        assert page.evaluate('window.beninDiagnostics.bones') == 20
+        assert state()['animation']['clip'] == 'course'
     page.screenshot(path=args.evidence / '01-course.png', scale='css')
     distance(13.5)
     assert state()['coins'] == 5, state()
@@ -154,8 +162,11 @@ def run(playwright, args):
     missing.unroute_all()
     missing.reload()
     missing.wait_for_function('window.beninDiagnostics?.ready === true')
-    missing.evaluate("""() => document.querySelector('#view').getContext('webgl')
-        .getExtension('WEBGL_lose_context').loseContext()""")
+    missing.evaluate("""() => {
+        const canvas = document.querySelector('#view');
+        const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+        gl.getExtension('WEBGL_lose_context').loseContext();
+    }""")
     missing.wait_for_function('window.beninDiagnostics?.ready === false')
     assert missing.locator('#play').is_disabled() and 'WebGL' in missing.locator('#loadState').inner_text()
     result['missing_texture_and_context_loss'] = 'passed'
@@ -165,6 +176,7 @@ def run(playwright, args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
+    parser.add_argument('--version', choices=['v011', 'v012'], default='v011')
     parser.add_argument('--url', default='http://127.0.0.1:8000')
     parser.add_argument('--evidence', type=Path, required=True)
     parser.add_argument('--video', action='store_true')

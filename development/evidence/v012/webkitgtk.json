@@ -1,0 +1,28 @@
+{
+  "diag": {
+    "ready": true,
+    "triangles": 56500,
+    "parts": 6,
+    "bones": 20,
+    "clips": [
+      "course",
+      "glissade",
+      "saut"
+    ],
+    "renderer": "WebGL 2 + Three.js"
+  },
+  "bones": 20,
+  "dist": 5.258323037940642,
+  "gl": 0,
+  "viewport": [
+    390,
+    664
+  ],
+  "errors": [],
+  "webkitgtk": {
+    "major": 2,
+    "minor": 54,
+    "micro": 3
+  },
+  "ok": true
+}

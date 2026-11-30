@@ -1,0 +1,22 @@
+{
+  "chromium": "156.0.8078.79",
+  "device": "iPhone 13",
+  "distance": 100.0816219384788,
+  "coins": 20,
+  "score": 500,
+  "runtime_errors": [],
+  "webgl_error": 0,
+  "diagnostics": {
+    "ready": true,
+    "triangles": 56500,
+    "parts": 6,
+    "bones": 20,
+    "clips": [
+      "course",
+      "glissade",
+      "saut"
+    ],
+    "renderer": "WebGL 2 + Three.js"
+  },
+  "missing_texture_and_context_loss": "passed"
+}

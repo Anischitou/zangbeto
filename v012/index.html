@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>BENIN RUN — Forêt mystique · V0.12</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #101910;
+        color: #fff1ce;
+        font:
+          15px system-ui,
+          sans-serif;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      #app {
+        width: min(100vw, 56.25dvh);
+        height: 100dvh;
+        max-width: 540px;
+        max-height: 960px;
+        position: relative;
+        overflow: hidden;
+        background: #21321c;
+        touch-action: none;
+        box-shadow: 0 0 80px #0009;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        position: absolute;
+        inset: 0;
+        background: transparent;
+      }
+      #back {
+        position: absolute;
+        inset: 0;
+        background-position: center;
+        background-size: cover;
+        filter: brightness(0.88);
+      }
+      .screen {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        text-align: center;
+        padding: 18px;
+        z-index: 4;
+      }
+      .menu {
+        background-size: 100% 100%;
+        background-position: center;
+      }
+      .menu .play {
+        position: absolute;
+        top: 79%;
+        height: 10%;
+        width: 75%;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .menu .tag {
+        position: absolute;
+        top: 1.5%;
+        font-size: 10px;
+        background: #24170bd9;
+        border: 1px solid #a67c42;
+        padding: 5px 9px;
+        border-radius: 12px;
+        letter-spacing: 1px;
+      }
+      .menu .note {
+        font-size: 11px;
+        padding: 6px 12px;
+        background: #1f140be0;
+        border-radius: 12px;
+        position: absolute;
+        bottom: 1%;
+      }
+      .menu .note button {
+        font: inherit;
+        color: #ffe3a4;
+        background: none;
+        border: 0;
+        padding: 0;
+        text-decoration: underline;
+      }
+      .hidden {
+        display: none !important;
+      }
+      #hud {
+        position: absolute;
+        top: max(12px, env(safe-area-inset-top));
+        left: 11px;
+        right: 11px;
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        align-items: flex-start;
+        z-index: 2;
+      }
+      .tile {
+        border: 1px solid #d5ab60;
+        border-radius: 10px;
+        background: linear-gradient(150deg, #382213ed, #24180fe8);
+        box-shadow: 0 3px 8px #0006;
+        padding: 7px 12px;
+        text-shadow: 0 2px 2px #000;
+      }
+      .tile small {
+        color: #e8c589;
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      .tile strong {
+        display: block;
+        font-size: 22px;
+        line-height: 1.1;
+        color: #ffdf80;
+      }
+      button {
+        font: inherit;
+        color: #ffe7ad;
+        cursor: pointer;
+        border: 1px solid #b88844;
+        background: #332315e8;
+        border-radius: 10px;
+        padding: 11px 15px;
+        font-weight: 800;
+        touch-action: none;
+      }
+      .gold {
+        background: linear-gradient(#ffe098, #d48b25);
+        color: #39200a;
+        border: 2px solid #f5d78c;
+        box-shadow: 0 4px #744516;
+        font-size: 18px;
+        padding: 13px 24px;
+        min-width: 190px;
+      }
+      .overlay {
+        background: linear-gradient(#08130d44, #120d08f0 85%);
+        justify-content: center;
+        gap: 12px;
+      }
+      .overlay h1 {
+        font-family: Georgia, serif;
+        font-size: 39px;
+        line-height: 1;
+        margin: 4px;
+        text-shadow: 0 3px 4px #000;
+        color: #ffd274;
+      }
+      .overlay p {
+        max-width: 280px;
+        line-height: 1.5;
+        margin: 0 0 10px;
+      }
+      .stats {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin: 8px 0;
+      }
+      .stats .tile {
+        min-width: 90px;
+      }
+      #controls {
+        position: absolute;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 10px;
+        right: 10px;
+        display: flex;
+        gap: 7px;
+        z-index: 3;
+      }
+      #controls button {
+        flex: 1;
+        font-size: 20px;
+        background: #24190b88;
+        padding: 9px 0;
+        color: #ffe8b2;
+      }
+      #notice {
+        position: absolute;
+        top: 86px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: #ffe4a5;
+        font-weight: bold;
+        text-shadow: 0 2px 4px #000;
+        z-index: 3;
+        font-size: 13px;
+      }
+      #mission {
+        position: absolute;
+        top: 68px;
+        right: 12px;
+        z-index: 2;
+        font-size: 10px;
+        color: #ffe8b4;
+        background: #21180ac9;
+        padding: 6px 9px;
+        border-radius: 8px;
+        border: 1px solid #9e763c;
+      }
+      #bar {
+        width: 88px;
+        background: #48331b;
+        height: 5px;
+        border-radius: 4px;
+        margin-top: 4px;
+        overflow: hidden;
+      }
+      #bar i {
+        display: block;
+        background: #e5bd5a;
+        height: 100%;
+        width: 0%;
+      }
+      #err {
+        position: absolute;
+        inset: 0;
+        background: #20180f;
+        padding: 30px;
+        z-index: 10;
+        display: none;
+      }
+      @media (min-width: 700px) {
+        #app {
+          border-radius: 18px;
+          height: 96dvh;
+          width: 54dvh;
+        }
+      }
+      #controls {
+        display: none !important;
+      }
+      #notice {
+        top: auto;
+        bottom: max(28px, env(safe-area-inset-bottom));
+        font-size: 12px;
+        pointer-events: none;
+      }
+      .menu .note {
+        bottom: 2%;
+        width: 85%;
+      }
+      .menu .play {
+        top: 76%;
+        height: 13%;
+      }
+      #app:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        background: radial-gradient(ellipse at 50% 43%, transparent 45%, #17230b26 100%);
+      }
+      .menu .note button {
+        padding: 6px 12px;
+        background: #e6ba68;
+        color: #30200e;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 800;
+      }
+      .menu .note {
+        line-height: 1.7;
+      }
+      .menu .tag {
+        max-width: 95%;
+      }
+      #pause {
+        min-width: 44px;
+        min-height: 44px;
+        display: grid;
+        place-items: center;
+      }
+      #pause::before {
+        content: '';
+        width: 10px;
+        height: 13px;
+        border-inline: 3px solid currentColor;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <div id="back"></div>
+      <canvas id="view"></canvas>
+      <div id="hud" class="hidden">
+        <div class="tile"><small>CAURIS</small><strong id="coins">0</strong></div>
+        <div class="tile"><small>SCORE</small><strong id="score">0</strong></div>
+        <button id="pause" aria-label="Pause"></button>
+      </div>
+      <div id="mission" class="hidden">
+        MISSION · 300 M
+        <div id="bar"><i></i></div>
+      </div>
+      <div id="notice"></div>
+      <div id="controls" class="hidden">
+        <button data-a="left" aria-label="Gauche">←</button><button data-a="jump" aria-label="Saut">↑</button
+        ><button data-a="slide" aria-label="Glissade">↓</button
+        ><button data-a="right" aria-label="Droite">→</button>
+      </div>
+      <div id="menu" class="screen menu">
+        <div class="tag">BENIN RUN · V0.12</div>
+        <button class="play" aria-label="Jouer" id="play" disabled>JOUER</button>
+        <div class="note">
+          <span id="loadState">Chargement du personnage 3D…</span> ·
+          <button id="altplay" disabled>Jouer</button>
+        </div>
+      </div>
+      <div id="overlay" class="screen overlay hidden">
+        <small id="subtitle">LA FORÊT MYSTÉRIEUSE</small>
+        <h1 id="title">FIN DE COURSE</h1>
+        <p id="msg"></p>
+        <div class="stats">
+          <div class="tile"><small>RECORD</small><strong id="best">0</strong></div>
+          <div class="tile"><small>CAURIS</small><strong id="endcoins">0</strong></div>
+        </div>
+        <button id="again" class="gold">REJOUER</button><button id="home">Accueil</button>
+      </div>
+      <div id="err"></div>
+    </main>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
