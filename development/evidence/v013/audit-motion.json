@@ -1,0 +1,34 @@
+{
+  "stride_m": 2.85,
+  "torso_forward_deg": [
+    19.621570986519387,
+    20.998188157248794
+  ],
+  "pelvis_yaw_deg": [
+    -9.108391439260007,
+    1.9978215149159053
+  ],
+  "legs": {
+    "L_": {
+      "support_patch_drift_m": 1.1102230246251565e-16,
+      "knee_flexion_deg": [
+        12.589873075978147,
+        70.70571946568371
+      ],
+      "wrist_fore_aft_m": 1.1609999999999998,
+      "slide_ankle_ahead_m": 1.01695
+    },
+    "R_": {
+      "support_patch_drift_m": 2.482534153247273e-16,
+      "knee_flexion_deg": [
+        12.62980234788725,
+        72.27636248135347
+      ],
+      "wrist_fore_aft_m": 0.9316292362931899,
+      "slide_ankle_ahead_m": 1.0710664241964105
+    }
+  },
+  "jump_ballistic_apex_m": 1.02,
+  "jump_pelvis_max_m": 2.2368486947336654,
+  "slide_pelvis_min_m": 0.36765000000000003
+}
