@@ -104,7 +104,7 @@ def run(playwright, args):
 
     distance(2)
     if args.version == 'v012':
-        assert page.evaluate('window.beninDiagnostics.bones') == 20
+        assert page.evaluate('window.beninDiagnostics.bones') == 28
         assert state()['animation']['clip'] == 'course'
     page.screenshot(path=args.evidence / '01-course.png', scale='css')
     distance(13.5)

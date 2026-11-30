@@ -1,0 +1,46 @@
+[
+  {
+    "output": "zangbeto.glb",
+    "size": 59393520,
+    "sha256": "81172a411777adf6ffcdbc5f767185e2c11a17674f473ab643e766a55daf61cb",
+    "parts": [
+      {
+        "name": "zangbeto.glb.part01",
+        "size": 20971520,
+        "sha256": "eba23a3ebacc408646e33d38c4b1807be649eaa0bba7b68363f21335ecd0f162"
+      },
+      {
+        "name": "zangbeto.glb.part02",
+        "size": 20971520,
+        "sha256": "0742b254648f54c3c49ddfd56bd8354d48f988160086191141208b8779305923"
+      },
+      {
+        "name": "zangbeto.glb.part03",
+        "size": 17450480,
+        "sha256": "6cf39f70dd89962ea87cab9df9c2b27562b04ae6ff23568ee5e960ab27fabe3b"
+      }
+    ]
+  },
+  {
+    "output": "mere_hunyuan_hd.glb",
+    "size": 58408360,
+    "sha256": "f5cea5b2dfa9ec4aef21ffe3458245a59cfaa42fae81a183edd6194f002dd0cf",
+    "parts": [
+      {
+        "name": "mere_hunyuan_hd.glb.part01",
+        "size": 20971520,
+        "sha256": "54b03cc6c8ee4832d184a6a5da6fd704d1f6b716cdefb975e68f955bc61772f2"
+      },
+      {
+        "name": "mere_hunyuan_hd.glb.part02",
+        "size": 20971520,
+        "sha256": "b9a60e9743827688babecb770fe0fd2f4e0d87f412aab721d9dae09a911e0635"
+      },
+      {
+        "name": "mere_hunyuan_hd.glb.part03",
+        "size": 16465320,
+        "sha256": "7c9fe461baed180651e4ecdb8b8db629e4af51b4fa9f5ab0a79af45210c3e575"
+      }
+    ]
+  }
+]

@@ -3,7 +3,7 @@
     "ready": true,
     "triangles": 56500,
     "parts": 6,
-    "bones": 20,
+    "bones": 28,
     "clips": [
       "course",
       "glissade",
@@ -11,7 +11,7 @@
     ],
     "renderer": "WebGL 2 + Three.js"
   },
-  "bones": 20,
+  "bones": 28,
   "dist": 5.258323037940642,
   "gl": 0,
   "viewport": [

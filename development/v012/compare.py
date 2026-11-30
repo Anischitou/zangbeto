@@ -85,8 +85,8 @@ def benchmark(browser, profile, url, directory):
     (directory / 'performance.json').write_text(json.dumps(result, indent=2) + '\n')
 
 
-def capture(browser, profile, url, directory):
-    for version in VERSIONS:
+def capture(browser, profile, url, directory, selected):
+    for version in selected:
         context, page, errors = open_game(browser, profile, url, version, scripted=True)
         frames = directory / version
         frames.mkdir(exist_ok=True)
@@ -106,6 +106,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=['benchmark', 'capture'])
     parser.add_argument('evidence', type=Path)
+    parser.add_argument('--capture-version', choices=VERSIONS)
     parser.add_argument('--url', default='http://127.0.0.1:3000')
     args = parser.parse_args()
     args.evidence.mkdir(parents=True, exist_ok=True)
@@ -114,8 +115,11 @@ def main():
             executable_path=shutil.which('chromium'),
             args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
         )
-        action = benchmark if args.mode == 'benchmark' else capture
-        action(browser, p.devices['iPhone 13'], args.url.rstrip('/'), args.evidence)
+        parameters = browser, p.devices['iPhone 13'], args.url.rstrip('/'), args.evidence
+        if args.mode == 'benchmark':
+            benchmark(*parameters)
+        else:
+            capture(*parameters, (args.capture_version,) if args.capture_version else VERSIONS)
         browser.close()
 
 

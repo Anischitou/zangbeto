@@ -65,7 +65,7 @@ def run(args):
             state['played'] = True
             view.evaluate_javascript("document.querySelector('#play').click()", -1, None, None, None, None, None)
         elif info.get('dist', 0) > 5:
-            complete({**info, 'ok': info['gl'] == 0 and not info['errors'] and info['bones'] == 20})
+            complete({**info, 'ok': info['gl'] == 0 and not info['errors'] and info['bones'] == 28})
 
     def tick():
         if time.monotonic() > deadline:

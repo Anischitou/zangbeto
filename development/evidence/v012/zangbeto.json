@@ -1,0 +1,17 @@
+{
+  "triangles": 42498,
+  "height": 2.1790935856212688,
+  "clips": [
+    "Raphia"
+  ],
+  "morphs_at_rest": [
+    0,
+    0
+  ],
+  "morphs_at_point_30": [
+    0.9999999877356763,
+    0
+  ],
+  "webgl_error": 0,
+  "export_bytes": 1139052
+}
