@@ -1,0 +1,58 @@
+{
+  "browser": "156.0.8078.79",
+  "profile": "iPhone 13",
+  "viewport_css": {
+    "width": 390,
+    "height": 664
+  },
+  "touch": [
+    "gauche",
+    "droite",
+    "saut",
+    "glissade"
+  ],
+  "course": {
+    "dist": 100.13407081227486,
+    "mode": "run",
+    "coins": 17,
+    "lane": 0,
+    "jump": 0,
+    "slide": 0,
+    "shield": 0,
+    "stumble": 0,
+    "animation": {
+      "clip": "course",
+      "blend": 0,
+      "phase": 0.13476168851749246
+    }
+  },
+  "guard_gaps_m": [
+    2.8867548271404813,
+    3.3484882519072467,
+    2.3900333013915827
+  ],
+  "fall_m": 42.29452792430728,
+  "catch_m": 19.73545483982538,
+  "pause_reprise_rejouer": true,
+  "protection": 6.860000000000003,
+  "fps_hud_and_context_loss": true,
+  "missing_texture_recovery": true,
+  "webgl_error": 0,
+  "diagnostics": {
+    "triangles": 56500,
+    "bones": 28,
+    "parts": 6,
+    "guardianTriangles": 42498,
+    "clips": [
+      "course",
+      "saut",
+      "glissade"
+    ],
+    "clothPoses": 25,
+    "guardianClip": "Raphia",
+    "ready": true,
+    "renderer": "WebGL 2 + Three.js",
+    "stride": 2.85
+  },
+  "js_network_errors_before_context_loss": []
+}

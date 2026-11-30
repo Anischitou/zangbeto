@@ -1,0 +1,120 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport_css": {
+    "width": 390,
+    "height": 664
+  },
+  "dpr": 1.26,
+  "samples": {
+    "v012": [
+      {
+        "bytes": 3181022,
+        "resourcesMs": 1502.199999999255,
+        "canvas": [
+          471,
+          837
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": 12,
+        "fps": 1.795573910311083,
+        "p50Ms": 516.7000000000003,
+        "p95Ms": 1099.8999999999996,
+        "rangeEndM": 5.7786054054682525,
+        "gl": 0
+      },
+      {
+        "bytes": 3181022,
+        "resourcesMs": 805.9000000003725,
+        "canvas": [
+          471,
+          837
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": 13,
+        "fps": 1.9403564285501063,
+        "p50Ms": 516.6999999999998,
+        "p95Ms": 700.1000000000004,
+        "rangeEndM": 5.892045528832928,
+        "gl": 0
+      },
+      {
+        "bytes": 3181022,
+        "resourcesMs": 619,
+        "canvas": [
+          471,
+          837
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": 14,
+        "fps": 1.9672868304198754,
+        "p50Ms": 516.6000000000004,
+        "p95Ms": 1033.2999999999997,
+        "rangeEndM": 6.061922268236671,
+        "gl": 0
+      }
+    ],
+    "v013": [
+      {
+        "bytes": 4769636,
+        "resourcesMs": 968,
+        "canvas": [
+          471,
+          837
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": 24,
+        "fps": 3.655026422795181,
+        "p50Ms": 283.39999999999964,
+        "p95Ms": 449.89999999999964,
+        "rangeEndM": 17.85680346083084,
+        "gl": 0
+      },
+      {
+        "bytes": 4769636,
+        "resourcesMs": 981,
+        "canvas": [
+          471,
+          837
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": 25,
+        "fps": 3.7038134463243355,
+        "p50Ms": 283.2999999999997,
+        "p95Ms": 516.5999999999985,
+        "rangeEndM": 18.388729115676085,
+        "gl": 0
+      },
+      {
+        "bytes": 4769636,
+        "resourcesMs": 1174.4000000003725,
+        "canvas": [
+          471,
+          837
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frames": 21,
+        "fps": 3.1189199625729604,
+        "p50Ms": 300,
+        "p95Ms": 566.6000000000004,
+        "rangeEndM": 15.999612323206973,
+        "gl": 0
+      }
+    ]
+  },
+  "median": {
+    "v012": {
+      "fps": 1.9403564285501063,
+      "p50Ms": 516.6999999999998,
+      "p95Ms": 1033.2999999999997,
+      "bytes": 3181022,
+      "resourcesMs": 805.9000000003725
+    },
+    "v013": {
+      "fps": 3.655026422795181,
+      "p50Ms": 283.39999999999964,
+      "p95Ms": 516.5999999999985,
+      "bytes": 4769636,
+      "resourcesMs": 981
+    }
+  }
+}

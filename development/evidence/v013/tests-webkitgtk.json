@@ -1,0 +1,32 @@
+{
+  "diag": {
+    "triangles": 56500,
+    "bones": 28,
+    "parts": 6,
+    "guardianTriangles": 42498,
+    "clips": [
+      "course",
+      "saut",
+      "glissade"
+    ],
+    "clothPoses": 25,
+    "guardianClip": "Raphia",
+    "ready": true,
+    "renderer": "WebGL 2 + Three.js",
+    "stride": 2.85
+  },
+  "bones": 28,
+  "dist": 5.161983940948654,
+  "gl": 0,
+  "viewport": [
+    390,
+    664
+  ],
+  "errors": [],
+  "webkitgtk": {
+    "major": 2,
+    "minor": 54,
+    "micro": 3
+  },
+  "ok": true
+}
