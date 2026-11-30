@@ -1,0 +1,36 @@
+{
+  "stance_ankle_range_mm_x_z": {
+    "L_": {
+      "v011": [
+        23.3,
+        28.0
+      ],
+      "v012": [
+        0.0,
+        0.0
+      ]
+    },
+    "R_": {
+      "v011": [
+        10.9,
+        39.5
+      ],
+      "v012": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "jump_apex": {
+    "lowest_vertex_m": 1.3585,
+    "highest_vertex_m": 3.3917
+  },
+  "slide_central_pose": {
+    "lowest_vertex_m": 0.0043,
+    "highest_vertex_m": 1.4157
+  },
+  "run_contact_pose": {
+    "lowest_vertex_m": 0.0043,
+    "highest_vertex_m": 2.3465
+  }
+}

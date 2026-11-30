@@ -1,0 +1,48 @@
+{
+  "mesh_original": {
+    "meshy_triangles": 24468,
+    "tripo_triangles": 24468,
+    "same_embedded_atlas_normal_and_orm": true,
+    "meshy_joints": 24,
+    "tripo_skeletons": 0,
+    "meshy_clip_keyframes": {
+      "Armature|clip0|baselayer": [
+        1
+      ]
+    }
+  },
+  "v012": {
+    "joints": 28,
+    "original_parent_links": 24,
+    "wax_joints": [
+      "LeftWax",
+      "LeftWaxHem",
+      "RightWax",
+      "RightWaxHem"
+    ],
+    "triangles": 56500,
+    "clips": [
+      "course",
+      "saut",
+      "glissade"
+    ],
+    "glb_bytes": 1614536,
+    "glb_sha256": "a5f588d6b6822a639132075ffce1efdebd49a82baba14d4fc22dce2770e5b3c5"
+  },
+  "measured_editable_blender_pose": {
+    "Left": {
+      "anchored_ankle_mm": [
+        0.0012,
+        0.0012
+      ],
+      "maximum_toe_roll_degrees": 10.0
+    },
+    "Right": {
+      "anchored_ankle_mm": [
+        0.0001,
+        0.0003
+      ],
+      "maximum_toe_roll_degrees": 10.0
+    }
+  }
+}
